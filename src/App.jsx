@@ -1,5 +1,5 @@
 import { useState } from 'react';
-
+//Declaracion de variables
 const casas = [
   {
     titulo: 'Casa Luz',
