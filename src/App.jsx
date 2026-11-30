@@ -20,7 +20,7 @@ const casas = [
     imagen: '/images/villa-pinar.jpg',
   },
 ];
-
+//Recuadro ventajas
 const ventajas = [
   {
     titulo: 'Visitas privadas',
