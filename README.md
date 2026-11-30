@@ -1,13 +1,33 @@
 # Umbral · Inmobiliaria
 
-Landing page responsive para una inmobiliaria ficticia (**Umbral**), creada con **React**, **Vite** y **Tailwind CSS v4** usando configuración **CSS-first** (`@import "tailwindcss";` y `@theme`, sin `tailwind.config.js`).
+Landing page responsive para la inmobiliaria ficticia **Umbral**, desarrollada con **React**, **Vite** y **Tailwind CSS v4** siguiendo una configuración **CSS-first** (`@import "tailwindcss";` y `@theme`, sin `tailwind.config.js`).
 
-## Qué incluye
+## Decisiones técnicas y diseño
 
-- **Sistema de diseño en `@theme`** (`src/index.css`): tokens propios para la paleta (`--color-marca`, `--color-arena`, etc.) y tipografías (`--font-display`, `--font-sans`).
-- **Diseño mobile-first**: pensado desde móvil (`360px`) hacia tablet (`768px`, `md:`) y escritorio (`1280px`, `lg:`/`xl:`).
-- **Flexbox y Grid**: `flex` para la cabecera, el formulario del hero, el pie de cada tarjeta y el footer; `grid` para las tarjetas de propiedades (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`) y las ventajas (`md:grid-cols-3`).
-- **Modo oscuro**: activado con `@custom-variant dark (&:where(.dark, .dark *));` y alternado mediante la clase `dark` en `<html>`.
+- **Sistema de diseño en `@theme`** ([`src/index.css`](src/index.css)):
+  - Paleta propia (`--color-marca`, `--color-marca-hover`, `--color-marca-claro`, `--color-arena`, `--color-arena-borde`) pensada para mantener contraste legible tanto en modo claro como en modo oscuro.
+  - Tipografías personalizadas (`--font-display` con *Instrument Serif* para titulares y `--font-sans` con *Plus Jakarta Sans* para el cuerpo).
+- **Maquetación mobile-first**:
+  - Diseñado partiendo de móvil (`360px`), adaptando el formulario del hero (`sm:flex-row`) y las rejillas en tablet (`768px`, `md:`) y escritorio (`1280px`, `lg:`/`xl:`).
+- **Flexbox y Grid**:
+  - **Flexbox**: cabecera (`justify-between`), barra de captación de correo en el hero, pie de cada tarjeta (`flex items-center justify-between`) y footer.
+  - **Grid**: catálogo de viviendas (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`) y bloque de ventajas (`md:grid-cols-3`).
+- **Modo oscuro**:
+  - Configurado con `@custom-variant dark (&:where(.dark, .dark *));` y controlado desde el botón de cabecera mediante `document.documentElement.classList.toggle('dark')`.
+
+## Estructura
+
+```text
+M5_PixelPerfect/
+├── public/images/      # Fotografías de las viviendas
+├── src/
+│   ├── App.jsx         # Estructura de la landing, estado del formulario y toggle de tema
+│   ├── index.css       # @import "tailwindcss", @custom-variant dark y @theme
+│   └── main.jsx        # Punto de entrada de React
+├── index.html
+├── package.json
+└── vite.config.js      # Plugins react() y tailwindcss()
+```
 
 ## Comandos
 
@@ -21,19 +41,22 @@ npm run build
 
 ## Uso de IA
 
-- **Herramienta y partes generadas**: Se utilizó **Antigravity (Gemini)** como apoyo para configurar `vite.config.js` con `@tailwindcss/vite`, redactar la estructura base de `src/index.css` y `src/App.jsx`, y generar las 4 imágenes de las viviendas en `public/images/`.
+- **Rol de la IA y herramienta**: Se utilizó **Antigravity (Gemini)** como asistente de apoyo durante el desarrollo para acelerar la escritura de utilidades de Tailwind v4, resolver dudas sobre el funcionamiento interno de `@theme` y la cascada de `dark:`, y generar las 4 imágenes de las propiedades en `public/images/`.
 - **Prompts relevantes utilizados**:
-  1. *"Quiero algo muy simple, para una inmobiliaria, con Tailwind v4 CSS-first (`@import` + `@theme`), responsive de móvil a escritorio, modo oscuro con `dark:` y diseño limpio."*
-  2. *"Quiero que sea menos código, una página simple estilo directo como la de Netflix orientada a la inmobiliaria, sin `localStorage` ni cosas que no se piden."*
-- **Qué se hizo y decidió a mano**: La creación inicial del proyecto con `npm create vite`, la elección de la temática y estructura minimalista, la revisión del código para eliminar elementos innecesarios (como `localStorage`, `useEffect` o componentes extra) y la adaptación a la metodología exacta de la unidad.
-- **Cómo se verificó**: Comprobando el resultado en el navegador con `npm run dev` en móvil (`360px`), tablet (`768px`) y escritorio (`1280px`), probando el cambio entre modo claro y oscuro, y verificando la compilación final con `npm run build`.
+  1. *"Quiero hacer una landing page sencilla para una inmobiliaria con Tailwind CSS v4 (CSS-first con `@import` y `@theme`), responsive de móvil a escritorio y modo oscuro."*
+  2. *"Quiero reducir el código a una estructura directa y simple orientada a la inmobiliaria, sin `localStorage` ni lógica que no se pide en la unidad."*
+- **Trabajo realizado y decisiones propias**:
+  - Creación e inicialización del proyecto con Vite y gestión del repositorio en GitHub.
+  - Definición de la temática, estructura visual minimalista y ajuste estricto a los contenidos de la Unidad 5 (eliminando código innecesario como `localStorage`, `useEffect` o componentes redundantes).
+  - Revisión y comprensión de cada bloque de estilos, tokens y comportamiento de `dark:`.
+- **Verificación**: Prueba manual en el navegador con `npm run dev` en `360px`, `768px` y `1280px`, comprobación del cambio claro/oscuro y verificación final con `npm run build`.
 
 ## Autopsia
 
-1. **Mantener toda la landing en un único archivo (`src/App.jsx`)**
-   - *Por qué es discutible*: Si el proyecto creciera con nuevas secciones, filtros o páginas, tener todo el JSX en un solo componente empeoraría la mantenibilidad.
-   - *Alternativa descartada*: Separar `Navbar`, `PropertyCard` y `Footer` en archivos dentro de `src/components/`. Se descartó para evitar sobreingeniería en una landing de una sola vista con ~130 líneas, priorizando la claridad y facilidad de lectura.
+1. **Unificar toda la landing en `src/App.jsx` en lugar de dividirla en subcomponentes**
+   - *Por qué es discutible*: Si la web creciera con nuevas vistas, filtros o más secciones, concentrar toda la interfaz en un único archivo dificultaría su escalabilidad.
+   - *Alternativa descartada*: Separar `Navbar`, `PropertyCard` y `Footer` en `src/components/`. Se descartó porque para una landing de una sola vista con 3 tarjetas y 3 bloques informativos resulta más claro y mantenible tenerlo todo en un único archivo legible.
 
-2. **Controlar el modo oscuro solo con `classList.toggle('dark')` sin `localStorage`**
-   - *Por qué es discutible*: Al recargar el navegador no se recuerda el tema elegido por el usuario y vuelve siempre al modo claro.
-   - *Alternativa descartada*: Guardar la preferencia en `localStorage` con `useEffect` y leer `prefers-color-scheme` al inicio. Se descartó para ceñirse estrictamente al patrón visto en la unidad y mantener el código sin lógica adicional innecesaria.
+2. **Alternar el modo oscuro solo con `classList.toggle('dark')` sin persistencia**
+   - *Por qué es discutible*: Al recargar la página el navegador vuelve al tema claro por defecto en lugar de recordar la elección del usuario.
+   - *Alternativa descartada*: Guardar la preferencia en `localStorage` junto con `useEffect` y leer `prefers-color-scheme`. Se descartó para evitar complejidad innecesaria en JavaScript y ceñirse al patrón visto en clase.
