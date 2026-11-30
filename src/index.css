@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Activa dark: mediante la clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Sistema de diseño CSS-first de Tailwind v4 */
+@theme {
+  /* Tipografías */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+
+  /* Color de marca (terracota arquitectónico con contraste WCAG AA) */
+  --color-terracotta-400: #e27d60;
+  --color-terracotta-600: #9e3f28;
+  --color-terracotta-700: #82321f;
+
+  /* Superficies cálidas (modo claro) */
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f1ece3;
+  --color-sand-200: #e2dacd;
+
+  /* Tintas y superficies (modo oscuro y textos) */
+  --color-ink-100: #f4f1ec;
+  --color-ink-300: #c9c3b9;
+  --color-ink-600: #5c574f;
+  --color-ink-800: #2e2b27;
+  --color-ink-900: #1e1c19;
+  --color-ink-950: #151412;
+
+  /* Radio personalizado */
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
